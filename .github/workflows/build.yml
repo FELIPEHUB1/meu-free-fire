@@ -33,6 +33,14 @@ jobs:
       - name: Criar projeto Android
         run: npx cap add android
 
+      - name: Gerar ícone com a imagem original
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p assets
+          magick icone_app.png -resize 1024x1024 -background none -gravity center -extent 1024x1024 assets/icon.png
+          npx capacitor-assets generate --android
+
       - name: Sincronizar aplicativo
         run: npx cap sync android
 
@@ -45,5 +53,5 @@ jobs:
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Meu-Free-Fire-APK
+          name: Free-Fire-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
